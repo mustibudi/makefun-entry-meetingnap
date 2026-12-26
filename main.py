@@ -1,39 +1,29 @@
-"""Meeting nap entry.
+"""One excuse, blurted out right after the meeting nap."""
 
-Writes one line to /output/entry.txt: what someone blurts out
-right after waking up in a work meeting.
-"""
-
+import os
 from pathlib import Path
 
 MAX_CHARS = 160
-OUTPUT = Path("/output/entry.txt")
-
-line = (
-    "Sorry, quick question — was that nod in my sleep legally binding? "
-    "Because I really can't lead the migration."
+LINE = (
+    "Sorry, Dana, I shut my eyes at slide 47 to picture "
+    "the migration and woke up in charge of it."
 )
 
 
-def check(text: str) -> str:
-    """Hand the text back if it fits, complain if it doesn't."""
-    if not text.strip():
-        raise ValueError("nothing to write")
-    if "\n" in text or "\r" in text:
-        raise ValueError("one line only")
-    if text != text.strip() or "  " in text or "\t" in text:
-        raise ValueError("tidy up the spaces first")
-    if text[-1] not in ".!?":
-        raise ValueError("finish the sentence")
+def check(text):
+    if not text.strip() or "\n" in text:
+        raise ValueError("needs to be one filled line")
     if len(text) > MAX_CHARS:
-        raise ValueError(f"{len(text)} characters is over {MAX_CHARS}")
+        raise ValueError(f"{len(text)} chars, cap is {MAX_CHARS}")
+    if text != text.strip() or "  " in text:
+        raise ValueError("stray spaces")
     return text
 
 
-def main() -> None:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(check(line), encoding="utf-8")
-    OUTPUT.chmod(0o644)
+def main():
+    target = Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(check(LINE), encoding="utf-8")
 
 
 if __name__ == "__main__":
