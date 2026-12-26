@@ -5,8 +5,8 @@ from pathlib import Path
 
 MAX_CHARS = 160
 LINE = (
-    "Sorry, Dana, I shut my eyes at slide 47 to picture "
-    "the migration and woke up in charge of it."
+    "Sorry, Dana, I dozed off at slide 47 and woke to find my snore "
+    "minuted as volunteering to lead the migration by Friday."
 )
 
 
